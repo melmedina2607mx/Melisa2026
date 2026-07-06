@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midori · Cuidados de tus plantas</title>
+<meta name="description" content="Selecciona tu planta Midori y descubre sus cuidados: luz, riego, humedad y más. Belleza viva, diseñada para permanecer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#F5F0E8;
+  --crema-2:#EDEBE4;
+  --blanco:#FBF9F3;
+  --oliva:#7A7D4A;
+  --oliva-oscuro:#4A4C30;
+  --tinta:#3E4032;
+  --terracota:#B05A2F;
+  --linea:#D8D3C6;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--crema);
+  color:var(--tinta);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+::selection{background:var(--oliva);color:var(--crema)}
+
+/* ---------- HERO ---------- */
+header{
+  text-align:center;
+  padding:56px 24px 36px;
+  border-bottom:1px solid var(--linea);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -20%, #EFE9DC 0%, var(--crema) 70%);
+}
+.marca{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(2.6rem,9vw,3.6rem);
+  letter-spacing:.42em;
+  text-indent:.42em;
+  color:var(--oliva-oscuro);
+  text-transform:uppercase;
+}
+.logo-hero{
+  width:min(340px,78vw);height:auto;display:block;
+  margin:0 auto 4px;
+}
+.logo-footer{width:150px;height:auto;display:block;margin:0 auto 12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.slogan{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(1.05rem,4vw,1.3rem);
+  color:var(--terracota);
+  margin-top:6px;
+}
+.intro{
+  max-width:420px;margin:18px auto 0;
+  font-size:.92rem;font-weight:300;color:#6B6D5C;
+}
+
+/* ---------- FILTROS ---------- */
+.controles{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,240,232,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--linea);
+  padding:14px 16px 12px;
+}
+.buscador{
+  max-width:520px;margin:0 auto 12px;position:relative;
+}
+.buscador input{
+  width:100%;
+  font-family:'DM Sans',sans-serif;
+  font-size:.95rem;font-weight:300;
+  padding:11px 16px 11px 42px;
+  border:1px solid var(--linea);
+  border-radius:99px;
+  background:var(--blanco);
+  color:var(--tinta);
+  outline:none;
+  transition:border-color .2s;
+}
+.buscador input:focus{border-color:var(--oliva)}
+.buscador input::placeholder{color:#A9A794}
+.buscador svg{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--oliva);
+}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:2px 2px 4px;
+  justify-content:flex-start;
+  scrollbar-width:none;
+  max-width:640px;margin:0 auto;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  font-family:'DM Sans',sans-serif;
+  font-size:.78rem;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 16px;border-radius:99px;
+  border:1px solid var(--linea);
+  background:transparent;color:#7C7E6A;
+  white-space:nowrap;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--oliva);color:var(--oliva-oscuro)}
+.chip.activo{background:var(--oliva);border-color:var(--oliva);color:var(--crema)}
+.chip:focus-visible,.tarjeta:focus-visible,.cerrar:focus-visible,.buscador input:focus-visible{
+  outline:2px solid var(--terracota);outline-offset:2px;
+}
+
+/* ---------- GRID ---------- */
+main{max-width:960px;margin:0 auto;padding:28px 16px 60px}
+.contador{
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#9A9885;text-align:center;margin-bottom:20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  gap:14px;
+}
+.tarjeta{
+  background:var(--blanco);
+  border:1px solid var(--linea);
+  border-radius:var(--radius);
+  padding:22px 14px 18px;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s, border-color .2s;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.tarjeta:hover{
+  transform:translateY(-3px);
+  border-color:var(--oliva);
+  box-shadow:0 10px 24px rgba(74,76,48,.10);
+}
+.tarjeta svg{width:62px;height:62px;color:var(--oliva)}
+.t-nombre{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;font-size:1.12rem;line-height:1.2;
+  color:var(--oliva-oscuro);
+}
+.t-cientifico{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:300;
+  font-size:.86rem;color:#8B8D77;
+}
+.t-cat{
+  font-size:.62rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--terracota);
+  border:1px solid #E3C4B0;border-radius:99px;
+  padding:3px 10px;margin-top:auto;
+}
+.vacio{
+  text-align:center;padding:60px 20px;color:#9A9885;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;
+  display:none;
+}
+
+/* ---------- MODAL ---------- */
+.velo{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(62,64,50,.45);
+  display:none;align-items:flex-end;justify-content:center;
+  padding:0;
+}
+.velo.abierto{display:flex}
+.ficha{
+  background:var(--crema);
+  width:100%;max-width:560px;
+  max-height:92dvh;overflow-y:auto;
+  border-radius:22px 22px 0 0;
+  padding:0 0 32px;
+  animation:subir .32s cubic-bezier(.22,1,.36,1);
+}
+@keyframes subir{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(min-width:600px){
+  .velo{align-items:center;padding:24px}
+  .ficha{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ficha{animation:none}
+  *{transition:none!important}
+}
+.ficha-top{
+  position:sticky;top:0;
+  display:flex;justify-content:flex-end;
+  padding:14px 14px 0;
+  background:linear-gradient(var(--crema) 60%,transparent);
+}
+.cerrar{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--linea);
+  background:var(--blanco);color:var(--oliva-oscuro);
+  font-size:1rem;cursor:pointer;line-height:1;
+  transition:background .18s;
+}
+.cerrar:hover{background:var(--crema-2)}
+.ficha-hero{text-align:center;padding:4px 28px 22px;border-bottom:1px solid var(--linea)}
+.ficha-hero svg{width:88px;height:88px;color:var(--oliva);margin-bottom:8px}
+.f-cat{
+  font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--terracota);margin-bottom:8px;
+}
+.f-nombre{
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-size:2rem;line-height:1.1;color:var(--oliva-oscuro);
+}
+.f-cientifico{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:1.1rem;color:var(--oliva);margin-top:4px;
+}
+.f-alias{font-size:.82rem;font-weight:300;color:#8B8D77;margin-top:8px}
+.f-alias b{font-weight:500;color:#6B6D5C}
+
+.f-datos{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;border-bottom:1px solid var(--linea);
+}
+.dato{
+  padding:16px 22px;
+  border-bottom:1px solid var(--linea);
+}
+.dato:nth-child(odd){border-right:1px solid var(--linea)}
+.dato:nth-last-child(-n+2){border-bottom:none}
+.d-label{
+  font-size:.64rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:#9A9885;margin-bottom:4px;
+}
+.d-valor{font-size:.9rem;font-weight:400;color:var(--tinta)}
+.nivel{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.nivel span{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--linea);
+}
+.nivel span.on{background:var(--oliva)}
+.pet-si{color:var(--oliva-oscuro)}
+.pet-no{color:var(--terracota)}
+
+.f-desc{padding:24px 28px 4px}
+.f-desc h3{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;
+  font-size:1.25rem;color:var(--terracota);margin-bottom:10px;
+}
+.f-desc p{
+  font-size:.94rem;font-weight:300;color:#55574A;
+  white-space:pre-line;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid var(--linea);
+  text-align:center;padding:36px 24px 44px;
+  background:var(--crema-2);
+}
+.f-marca{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;
+  font-size:1.1rem;color:var(--oliva-oscuro);margin-bottom:8px;
+}
+footer p{font-size:.82rem;font-weight:300;color:#8B8D77}
+footer a{color:var(--terracota);text-decoration:none;font-weight:500}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo-hero" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAEPCAMAAAAtePo7AAAAflBMVEWFeUuAfUpmZmOPj0+AfkuAfkuCgUx2dhL//wCAgEuAgEuVlTR0iVD/AAD///8/Pz9mmTN9gEqTazUA/wAAAAB+fUqDgk1+fUp9fEyAfkt+fUp9fUp+fUp+fUp+fUp+fj4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADe2sjIAAAAIHRSTlMfXQMSo9DPAwFhoAYSAQEEBVUHAQD+/s4S+nAwUa2QBbTHt2wAACTySURBVHja7Z2LmqOqsoBVNOnuWbNvJyJXff+3PGi8oBFEBNt0V317rb0mkyAU9RdFcTF5gPx0EbdqVW4MdHMJSUAFBwVxkdZ5zVJBLlrDFBsEINwSkqa1EiZ4BhBeVji7lb1J0zJPyTUhLFcFINxgI5Ul7Tu3rBgHCK+JYE5b+Aajxvh2RQwBQq9BkHXw9dL2c04AwusJ0wgcOCwQQPgjJtIFXqhNcSgAwotJk+MV647WUwDhyf51rW/rDCC8kmRyOQwOPZUChD+SwXYwzDOA8EJSG0z7emMhQLg7Fl33ry2FDCB8g35Sxl0igPCdBVGTg1UUpgDhVYSUxn5S1i0BwjeWRNr6tiIA4dWD0c5dUg4Qvq+ktr6NoTWAMPxAeLWhECDcJZm09234oRAg9JwRltaOKglA+K7CS2rvXAEQXkLszjJGRwGEZwnb6tsaILxENFqd3lEA4WUcbPB4FCCMEbGojsoAwveUZsvB0hIgfIMpYQthAhC+aZSz5WDLkgOE7wAhLQHCnxrlhJ/wA4SRICQAIUAIEAKEACFA+JvnhAAhzAkBwu/1ljF2GAKE50C4nR1FAOElvOXWWtKV9q0BhHvkY3udECC8hGx2FAMI31Xq0x0sQBjUrseIhQOEbzvX2IIwBQgvIQml9oilAQjfVTa2zETIuQGEMeLRa11wARDuE/sO7gjbggFCz5jFNhReKjcKEO4Va34URziwDRCGn77Ti930BBDuFMv9QVGUBhCGd5eXOscEEAb1sFgSgPBCASk22bbMAMI397CmKX+ciQZA6E9hgVdjUXm1i/ABwt2C1m92xkWUpSeA8BCF+HXeXl/uZRQAocdYuPKOA4wjvRIGIDwgTU3nXYXxTVyvmgChl9aKZd/iNNI8AyA8Nhjm3QvsqJL2/wrWPADCnzIYpjetb/Etj7YLCiA82lWirjqTrmTOm0tWESD0heMzz4tOVUXU978ChMclI4Rzcl1NAoRHnKzqW0Q+4sIOav75sxuA8OIjLqgAIAQBCEEAQoAQBCAEAQhBAEKAEAQgBAEIQQBCgBAEIAQBCEEAQoAQBCAEAQhBAEKAEAQgBAEIQQBCgBAEIAQBCEEAQoDwDMnIUxIS/EQe6krt/oV+SneRJHnqC2VXhvCOSF/PS+keDVUiAGEnDReslrKqRqOoClkzwY8riHRFV1UxlFxUVVf0+477qG/SpKxKqiZxF22dCKHq1LSe1VNV9Nmt32n4d5I81VcNt1IigJBwJqvu5o7hFg86/qmscnYARJJ85lVpLLoWbweiUlZd0fUm0U5b6AoQZlwoMx+r2ddz0n1b0/QbXlZFEqYMYl6v8K8YfDcIyafsdEJNl8irv6r87vToLnyxF43L/PONOCSiN2xLk8pKCvK9EHKRW6s5KJ9WtThzRORpXq7U65dDSER3P9nWW8Hbr9Q7YbnzvLKawVg0LT4DWIL4kqvyFczdk7RT1laLOoXmAn0XhJw5VXOqaorOItBQr00IuTT0LXt/CNFX4dZZHSy0YGinwboVrb5Ij19gx7BBRCB3JamzslrXUpmuHY4KIUmLHdUcHKxMySnennq+8VqY+rZ+dwh5jl0xGbqrcOwsIm57LYFKcRTCiC8nJGm1U1ltk9YH4XgQNkKW+/Q+esEijzk/JMxqD9sj4anv+jkPwuSL7u8u1VnMAUNR7DTYzhAOjoYRISTuo/qiSTU/D0IiCq9qDuNhNAw7l2x/k/KvhLBhPh6z66zNORbP/UyhxZBcEEJPBI1NigPh7uBjra5RXhqw7ZJ/J4RcervMrXesZIx62wI98u6ISBCST+yvq9UmxYDwvjXYOGIog4+GrQvbNKnfCCGj+FBfWd5IRfJDxnDgTTtxIPSJrDeaFAFCnh9HsMfwK2yKRjmHbZf8CyEk9XG7EmadHzUD36lJDAhd3LiL0xJRIQxSyylHE3DFonGr2e+DUI1V9GhXYVyv7pUUAawBU3EVCJ3cuFOTWEQI1WBNy3CiRu7kZFP7dRAmBQ7iMNfCRhYkKPJc2QsO4fGIYV1dYSEkebBarvsMf/nH1dR+G4Q8VOSC5cuLx+pAHhnT9AIQJlXIAQbLJAqEPOwwGPIduNzZO/wyCHk4t4nzJg6DnmNhYAgFDTvA4IJEgFAEHwa3c2/hTe13QcgLHNK5kzkENKArFt8MIQsf5FUkNIRZGodB/zmBn7v/VRCiImifzVTAwmYHKP9WCOsYQV4/FgaDEMWo5UQhO83d/yYIM4kDBy0sRpzbWyz/Pgj/E8e6+5lWKAhJjsuIQnHu/0Jcssvd/yYIaxwtZiFF8LJl9l0Q3utI1o3rj3AQkioqg6YMuJsG97n7XwShCO/eB+0RiSNY7DdBiKKNMM/QIQyE0Rnshu7Mz9QYLgHC03qtH69YhKLpzkX7YBDW8awb4yQQhOFDj3Uj96Jw79zk90DobFvTjSkOI2dn4sglnb+nVLeuiQPh3gyTpi6XXZIkCIQ7Qw9Kd2u/77M6qrsfqvVbIEydbAv3Rwaq501YePMEAabk0WxZxEqpTpVh3wDhjqCdDg2p+oY5tEyZjTgO4Q4Gqa78Sq/13txb2GBUr9dN/g4IkYN3avsmrwXn3WWQDeFc5N0lUBtWleINAlWpqeDd1Zddqay7LWnTEDBNTofQdUdRd1tKf3lg0jwvz+xbRu33K4kAENbOlaRlJdOhS5X2CRfDLWzUrYjdeS1UOt1ZVEiWJr2pbYU8PwTCTe9EMb3VK7dXJDy3XkRDS2Hju70+Jn1tFeGsKjdnDlieDaHjVKu9Uk15qzXbaZD4srkYXLHDEDpFzO1J5OJLoGaNEy7qonSaue1fsd30EO2lNvvus/0ZEG6G6e2xapM/6i7psVBoU3dlvJUm4/nW8V+6xwBCQNhIt8ltkSc2G/pImMXEq6PRt0veow0/mFV7BLGKYrdp7L5YYiMgV25o79LHz4BwYyDcvGCEf5k7npqttUj/sZZabwR/e4bCEBA6zGZoe1PqthHdE+OlGPgghA55D8fr6zLhctHQzhVb+0BI8e1z/3nFHwFhYu+3xanT9YTF7pw4xtuntBXcNNBQGABChwnhjhsgyOe+iz5cIXQI9wrnsaY9k08DVaznxR4aeV2u+CMgFNjqnKSLYpKdh4FdyFazE/tOaZyfCGFTbZv3154e2nfWz9HWN9O3O+/L4pun33dNC60uwvdwxk+A0JoapZjdnUrJ0j0UYtfLSqwnAXBJzoNwKxilbn5l1p9fOw70OEFIyq2Zxe7LmtKtCwRWzo56Vc97H9xPgJDTMCtBOyjcoe/ESmF6GoRbwSim9X4b+sf9Ui23jpBblfRY2Nu8Q8DdRmzLVdrB5l8IoSVE2Lca67ybZJfPs2X7cNWcBeGWeXuesHO+T8SpJzaCUd9rsjZm/O2WDCf5sCjRn8GfAKEtnbazGY6bRHemtS2WRZ0X7I9CmGyYt/dZcyIdrztygNC+54L639HEq60tGUfTMnuXOn4YhCkOlX5+/JVRFnhZAC9xEMKNw5ZHbl2518F26TEceo+Zm6twTVOb6+dxTPtHQVjjMBvDOldcuCyl7Q3c/mMmwNmBHoRQ2BmUh24+cgrjHRCyLhHSY5ekEaurcFuxtUSjhw7qvz+Elsy7xzRHuKzuemiZGrcC8DMgtB9DfbnUKgaFDmbKcKRxsIsF7KsLLt1AShohGP0JEJoN3Otd4dtrxWUSslRX2zoGIcfxxkEnrbk01Jb/p8ffrGa9LwPLvwfCCXrs3qj3h5CZNeMTppPNtV0fazDbl+u4egxC20B4zIv34cj2ZHpbb7aBMIQ9IkslnWaFNQ6Ue/hxEEocLmx0cOr755l2A3NF4BCEiWWzFS5DvKoo2d6OswWhNcstQ5iO/QkHJj4HL1B8ewjNivV86QMvg2SzXYdC10nhIQhtK6k0zFv70OEIQuCog3Vnf7bFIrTdh77vw/7pECKzZjyzDdbIivqOG/XB0wVHIAy4kuq5vODSTrPeKRbxK7mtCEEP73v6oRAKHHLuZtX1gRjXsprpqOkjEJ4wxjy2t+Rs9EdiPqgXzhgzSyp9czhjxmAm+eUQmkYY6r16aj1t4O2TjaU6Yn0EwjPGmO04nnknkMM5CtuZ3E1VmLKr3jHXj4HQrBkSmut9xx5cS3Ws6AEILal/74F9f0C6ASEJutzrxfqWLoxutH78bghRBM0IXEYwWmEMZlBkCM3toTRkj9jPxG9AaD4KczD/7+yRthyssXmHncS7Q2jU6YHJsuU+rSMvXjcuE/DIEFqcf9heZgcgNFbSIW0ZqJIbqjQlR+nhNZ53h5DH0IyMERkddKT+EJqTEZTysB7ROptmXhFN2IjZPhTWXqZ2fMr67hCacmqHNGP2yiUJj7bb6OoPoWVfX+hOTv0hNCZMgs4Irb27kR81Zc2Pe4l3h1DgCJqxbG9pwpfqpmp/CNOw+/o8A/kNCC0qz4JX0ribnsfrv58MYRTNcBojNDL6izwuhPI8+7YmlplfJVlwm/F8Vsj3gH8/hNlK32ehITx2vovGQNs0p5BRITTfPxHBvm0r7sxrwlzy4JUUftPPOlZyNA6EjQVCksqi+BKzuVUjvorqS/wN6HoPacacco2BNq6iQmjc8Rg6LdP1ZOWXWDbuMA+dlrF3rzWR8E4Qirwq8pfbWflXe5dX0r7sG3dXYmtfWPvsWyFE1Zlou0WF3hAKeqJ9+x6cTE8crc3xqH3/maFpx1cogkNI5BOoxb1BqMDso339SoFzTpAotPJVvJQLRETlc7g0j6KZ4ky03RK53hCyU+1b+IWj+cEzJqHiUbEf3etBSHJciYQkcpFHrJ/bHpK0fzlqom1PkLjuUsPqRyyUUzuomSilmkI1t61w3hCa11ti2DfxexeFjLUtc+ecn/kYRXIxCEV/pURSzYxD4FtX06QZJoNyTI8n40jAPQ7MGkfCQ9ss8hj6/iYIZfjNtcFTjyTatsxVybw2078NhB+CD/5X0znHPXKJ1iL+ePmm3L/XzKAZ5+tcf/xIiCp84pTQ89ykeWgSp1bSOvC+DYSazTDdz7HHHEIy7ZgspiVjseMFKb0cMuzfAKE5FRhlkPE732lamI0zJbQo09YV7weh1IxD+R0pc9FoENbj1nhUTo3g+70zQLg1EhoHmTSKfXvNt4QPFAck8ckDvR2ESqto+u+29t0KRDJ+NGYF1JhIJodY3QHCsBCad7jHeTGI1xqrsXHh9/RYPZNVKe8GoZoEMq1Xco4Iz3FFkhFL8ViDsAQIQ0OY0nMHGXPSg3nM0eLMWx//KzwOwL0ZhFxfBmT969/amWEyMKhNGHUIsfwACMNCaIz0KhTHwGVICOPMWy2H5NlPgZAU2mFo5Rn5YA5V0g+TeuEFTiAxEw9Cc6QXyb7rcPYdZz+B7wPfCkLFoLYBbRrp+hTMgsH5EgUDCM+CUF4IwhyfmjwK6ikuCSGqZptAlxDy26JoPi7OIA90AEJfCPNI9u1xriWLdntLyPj3jSAkcr4FVJleqoWjs+liJx+y/6SRHg8FCLcSM2dPt0JCSNHZlfwREC4ZXCRmFIOSI6IEET185aRJJC4QQBgawtNzHmlICAVA6MVgxclTho+qlrF2iUKSpBrf3649gBfjQiJAeBqEOUD4QyGsJ8jG7FvSHxdUI2RS57KXL23OTdK8qvLUpzEAoQhvbgDhW0PIvgbI8qmA5slYY7tjhni2BCC8GoQC5oQXWKJYZeypzfA7pQDCq0HoUVFzdvS/kB0NLgDhdXbMyOtAaF47P32JIgcIAcLzIIy1YyYPCWGsxfofv2MGILwShKnxjrf7ufZts9X87JgZIAQIT4TQdJng2acorLo7+xRFUoUbrgFCgHD7ZH2sdwkZnufTSvMu839FqSTyUQpACBD6QlidO98yX3GMPCaukU4em6weIAQIY0Dodcj2gHi9cePsO2bE77hjBiC8CITmHESc+ZbXhvHr3LZ2BwgBwvAQ1te4d9T+Pphzr4S7/+x7RwHCy0EovF684Cv/lF71rE696SnxeusWQAgQ+kLod+e7dw8b30WR+AzXNMpCivlu1BQgBAgjQGgO9c58K9NGI5nXK1pCV9L+sjiAECD0hfDD/CKw8GcUGs9L9+O8G9kUMhsrWRCAECCMAKHl7RDhRxnfdxybh+sI8ajnm3oBQoDQG0KLzX2E7o7aa7b1eIt31gOEAKE3hMZRJvz7so17Mjc1Z54UBr+kmFDjGxsTgBAgjAJhZvb8oTvZPOhundng2LRpBoeG0My7vSMAQoDQ/9yr2epo2AmX8V2I2+ZEKnxSasb7SQAhQOgPYULpOROu1DScOdzYZH6rd+Cg2eiStuatACFA6A+hxffTf84ZCLe3yAkzG0GHQrMytpZsAEKA8MA1LLXZwEN2MzvyGAscQZdSmDfsACFAeABCZIxHQ8Z6SWm272OeImCCNKHelQQIAcIjEFYWAw/WJwcpSow/Dzh1NWeKt7sBIAQIj9wKyE4w8E9jVsbNmBqLpwh2CbBNEfUDIAQI40GIzJEixWECUlKYH+EW89oACTRec2qpZAIQAoQRIbSEioEO9ybS8gT5f04YlweGqYPpW5ccLEAIEB6CkBtTM635BaDQQrnzRnFLGTRE1NxYHIXDSiZACBAeuyneZn+4PjzlYtgCuevpeNtQGGKdwuootisJEAKExyBElqHwOIU2BnecmLJScphCeyXTB0AIEMaF0DoUHqWQYesY49wVtqGwxAdfVmhn8Pk2aYAQIIwJoW1WeJBCK4O7jg4za0FHritGtY1Bp7eRAoQA4dG3h9livSPZmQ3z3pV8TSo7hcz3JTYkt1dSPgBCgDA+hKi0U1j4dQ63m/fOOzRSax0pzj0rWdjb7rSQCRAChIffo2mN9bpor9nfqPS2Ueq+IxCZ3Ciu8JgYZoxulMoeACFAeAaEzYaBq3Fmb/NIvmXeezXGtwqk+d6eVWP1RpluETNACBAef6P0loErC9+Vn0lSag9FfXambozXylVUn80uP4E3S+QPgBAgPAfCTQNX9khrV8U1rNoybxWM7k66IrlZKK6EayWJCpfpVnnpAyAECM+CMNs0cGXh9Mullwgr8HZhPqcVN8frtpIFc6kk+qIOlXTNCwOEAGEACC3H12cYSmZvJxK5g3X7bjUTlDpUsqw3hkMipEsl3WetACFAGAJCl2GmhQeXisP1WjUolYoBh2K8bYg5Fa6iUpny9ekhST7bSlKXYsQDIAQIz4TwIVws88lhmdeMJ6Rpunu6M5IkPGWyciTwwPp/Ix0foDCr8lpwhMhz+7X6D56ktSxdK7nndAZACBCGgfCRuxn408ZbS66qSiqpqv4j6vrzwru3iXStJH3WsRzqWPUfOVeyfgCEAOHZEGa1M4WjlfdC6Y4f4iM3Z5PCv5J7frgrewsQAoSBIHQO9o7JwZNHvDqlkrtWUABCgDAUhDuCvW9jcHO3Z5hK7tt8AxAChMEgdFgP/3YGzxgLdzIIEAKEASHcOthzBQaVrcQdCymWyQMgBAi/C8L2DCC+OIPKWHIck8H6/gAIAcLvg7A9uBfNwnEV6Gp9UkcbsDFl4YwCIAQI/WojIlFIcR7upYcsUiW97qsBCAHCwBBuHon3Ne/6HrB7RYyJoZoO8gdACBB+P4SPJsLEEN9E2P7dPg7o4yfIAyAECK8AoRpnbmEHQ4y/SOgOvjMatJLU64YMgBAgjAThIwk5GCrzTmMYDZcBK+lxPQZACBDGhLBdB6A4EII0J484IopAGGLf69oAQoAwHoSBLJw6Hsj3nRkyHKCSWEWi9wdACBBeDsJHo6aG+CCCWIpHVCEpPVhJjG+fcYwCIAQIjysRiaL0z36oQSpPH9GFpAX2rqQaqQvRHKsAQAgQRoSwuzWm9DJx2t4MhR6nCGJtJb3qWEqRHX08QGiGcF3oQQjX5SiEhlLdIDRIqDiQf1Z0J4ft93NGHucJr4uds8OWwCINsZEuilE8vYupb98EwvxWrUkhD3nn2lDqoV2RmSxWS7053cUi1qtUBVwdzxJWUNfD6d0X85Q/ThYi6sL9BhlVxyJHJKqpHX/dOK8MfcveA0J0b9blmDlGKdVQ13tzpEr3j5DqzDiT1dYtLc+LXYqtixHjccjTvHSpIy1lyoPtootjFM8gydC32XtACBLer/G0rvp7ntqLZZ5Sqn+G+Kss6hShb60k6S5+o1Mly2Ud2wsRwd4AwveVDHHB6ucVa5pUVV4zwcnfq1RS1bFlcV7JZx0b6EWA8GewSAh/SsI5ISi7YCVJQ5KufuqfRFUS6AMIQUAAQhAQEIAQBAQgBAEBAQhBQABCEBAQgBAEBCAEAQEBCEFAAEIQEBCAEAQEIAQBAQEIQUAAQhAQEIAQBAQgBAEBCEFAQABCEBCAEAQEBCAEAQEIQUBAAEIQEIAQBAQEIAQBAQhBQEAAQhAQgBAEBAQgBAEBCEFAQABCEBCAEAQEBCAEAQEIQUBAAEIQEIAQBAQEIAQBAQhBQEAAQhAQgBAEBAQgBAEBCEFAQABCEBCAEAQEBCAEAQEIQUBAAEIQEIAQBAQEIAQBAQhBQEAAQhAQgBAEBAQgBAEBCEFAQABCEBCAEAQEBCAEAQEIQUIKQqADgBDkG4XnmOacsBRQBAhBvkUyiaWkZYklQAgQgnzTSMjb0TBnBFQBEIKAgLwnhCRNWSuCax+KT9ZLKsbPXnw9YQK9fDT+kDXDR+lrYV2zPg0NU4Vk0x8+h4IaNtQAMa0usz88ROoyImVDlfj821yvEklzmadcL3toyCcfq8o1pfFZYR9CLMbMdPh1ttLoxa8naYYeWqgrY8vye8WLFxUIkRkKf/Z0ylJibWfz7MR0ZiXp3CI4Q0vzWNTvc6wFmkxBtw+99A+USqX/ZCo00b6Jxs/6NifvDGFS4l7qSaU1HkUOn1V4SRwvi2bZp9MPy744jlcKa4Xh4r4OYYWF9i350X9cDkWqeRjTHlll6z81S1MNNaI5mVWpnsq9qb9V/5ssrZoaMnwNUToajlw8mlOK1pVDb6+VVO28G3zS2EP53Ogx5evl39iyo6iJcDn+Rrx+NrVztQ411p+Dxu6ZOmb+QT1pl+PqtXlYVyDPhwdy2zcnnbLsnSGsRJoKwahmgEpd6sNWpqGhKvkLhNUrhFX/w3FIIuL5SfsE3fYyZdMG02ATrajC6WMJYfsYNJkMm9mhdOiMpqBpWyuWl7jg+oPZhJDSAed1OamlwmzQCh9VgGVjgLDGmkYn5Yi0LmYeb3ALJlCSslQ/Uj1UYEnm5bNF+bLrypou/uKlJjqEXd8IqREgp97nk+4/uzpUWh1qTIn+kDmEHxK/KkSsQViOaiV6RxYqOvtUjR4bo77ZfzEVZK7T1za/G4TjiJVM6np11Y4Q5sYnybklCFyavswn3Pg0zmkQKjSTERa97yU2O/2ZyQ+NaR0uX4NwGBT5NERUr05DQTi2agEhKSmdDwVi8C1IFEtfkZq1MfYQKXRDWyu/HlVLZpEFpZSYOkWMccnkTdDraNx3taqDWGU7wQsIVcfMI5/2+0PnzCCkr3llMbqpho0PVAaw8kU5KpC8P4S6ER2AUJoexHCVzLuflWbTYK8hjwahFtnoEWTbt8zo9OcQjh2fa1GTBuGojanSqxCW4/i+gFAh8fLJqJykWDhuizZUD5GxgEwPnV+fONY0mT9XmqJ0OQQaml+Tr+1UEKIXfauRcAKkwotwVHXRYgZT42qIYOYjIVqZkEzqIdo3GyOED+k0Ebk6hHVUCPki+GxHsNoUQqggo3npIR1CjstkCOO43s2M0BLtgjCr9OGPrUa5FggrgW9kxQrUvJUvtKH/cTFYKaNE0qCNCUJSTv5CNTx5KX99UFZ/4lr8vg6h9hsrhNozFWajA1MziGo+/KoZ8cIhqt4ZoqENCJXD/rM2ObZBWP8ECEkxhQXhw1FlM/VCz7UKYarElJrhfZAhH2sQjiajzw7buAs9pMPkQIdwIn4RjlbcCcLW/rJXy1dm1pD5L2bMzL9dKxa0ehgg5Fr8qXSXoXJRfj34FT0mT15rcgDCXB8JRd4rjFDM5xB2/TubKnQuso9m7RBm6+k1Ur5GnKNOP0wtfAsIacUTJSKfJWZERp6yeyTsf0eypW+bfRe1OvufMZfZ+9BG/8KsDwblL9Iy8mG0ZSOEWrkahG18lSdLCNGzbUhTQZb1lviKlZ4PXEKY6n9FWpoagxlNENZaAV0UsSy/HqZRugq6b5qi9BFCPg3NqiFo0fsKwo+XgEY1kfSJhPYZMwifjZkQH74knsmcBYS9xTRTohUZIOylWeo0Y8tc7HsuUchGz3RVnRRTyxwh7H9YzdPketZHUx4zRa8qWE364WQdQvS0WKL72o8Og8bBJc4gbKZxQ4OwS9nQXF8/UzOavm1jhlCpIGkTqXwJIelmeGgWdM4gnMUMz79J10FREP6rK5JpSky6qJvPLE+5n7qVedqZdKmqef7qZUBGiRapyKETb6P2le7ztmiJ566678F2NYLMIHzWTLXrXy/eQKLlEsWg1nxqcbIK4fjNeqXN6TtnR8uuFbLUloA0CJEvhPqwQJZ5iL7zCaXIlpqp5+nAcpYRz5dpGfScSTikZmYQZhO1OoSPu8gp1lcwTBA+ntPCGYR9JWafLUZCqc8f06c2yGoP0e6ppb4k8QRWuZ1PvXzaLdCW+WxJ/fkgQ5Qu+zbpPnj4rCrkBOG4wvl3BmG3MJtU3X/Nu4fp04rpM9JVZBNCsgohXYFwrc3vu0TxNXVTG472sjscHX74Mc+LzWFL+iHOkpqR91briQnCztWiRSenj+Xo6BaOJmsQdoNPgacqqIcttfKEsI0TP2bADdaX6vnMGYR6EJD0JrmuDeUmO6k0OxsavhhcJefVfDFxdDF8PUpXo14neXrXPntpp9IR58o1o/usV0Vb94J0HmcG4TAbnDnEZ/N4u1q4CEf7p92ncJQYwtHFN9s2Jy9tfuPsKJpim8DZUf6yLK+sVrRSmyZwnRWnszTPHMIu9uSz3TIlZW2ZabWZmplBqMV07OWXagyv7YmZ5MkEm0Goor+ufUxftpwpRwdOaSM1a6MdF5pW5hFHX37J53NCvlgin2qyGqWrMbgtGs0/W0nMFH/aQWx2VORpJTmuu5W+GYRqhvZ8qh6P900WuPgHzSAkprzcC4TZamImib1SfyKEE2ZhIXwNRtG0A4xaUjPzVMeit9pHzYaOdNrUtJWamUGoZTdeIdQRNUPYzXn12q7s/Jorh2j73bTtWGs7DZJXNZvKr7t/z6pZr33TlKTdyI7qHmm0EhWL9qHn1D1a/2rlD72lfA6n1iWKerWu5iUKgeOuT5wHYRMLQqX0P8uvPR1l6/yNqZlqsbi1gLCNkPRwtR2N+kI3N5DqEArN8vXs6GR+DhC2LdLsWUVj6bMqTIuNNeU0Umt32ocFrTZqW3ZUUw7t26oPNX12lOkod5vChkEzsS1ROEDY+hq2hHDYQqBDmGr9O8UqA4Qty6UVQk7XetCyTsiWib93hVBMq3auEBZ/XnSSv/xQjVALLd+ltiGUJqbUzCKsJC9bMqrFbplsZb71yOwQpnpabYJQ3PiolbsDhG0uaxrUmZ5qTF8hJDWeLbuP+07WprMrEKZ6+WIBYSZne4DkPNd1CML5MNtbycfzKIoO4fSoptCXNNjImH2xXnckJNc2sP4xQKjKLshbQ9guCSYJo3pihpGkE6IvUTw/G1fJFITDt9AEYTJI77VQMRXWvIR4ttQMnrvuJYRqJrCSlukeOdkyyVdOLHSDvqoTQiJXUdq/ViBkz+MTKNVCaQXhsr0ThGoeM0KYaLhquwnaRdRWo5xVuEh074FsoLxCqG0xa4fR+xzCtipDOuhPpfuAlZzjOoTpsvfHxXqmpYvnrlqDUFtz1CPLqavFAsJkbh+qg9p9qbx5ZCQtxwa2BpC8GNwTwuV89c0gpOWQAK8bbYmilynvVA2fjds2eDl8NI5/YvwhHQbOHE+FsVfwuGmRlSz32Cwh/JCLtAxaMS1Vx5UNW83QmNkRntbEht9lKsApKzlL3RdTQ6ajTCNNXD9fM8XpZAJmUA5tL6VZrsaMcRxZSwouB0Kp5S1H4McdM+0JkPvSBbToCkcIp95fDlcqji7W03ezPQ+1HjkPH+e6l9eXKJb28eg2HHSrXaV24ET/5n+X0QW/4Tp7Wwhl0UGYf+lHem7VuCQ2dGJ9G1eP+qCA9D/VVnh4NcrgMcffjWuHRN6mZ/2RN0P72G0eFRG58HXpLdX/oCGb3AaHQuTapBP1lSry+cFioW0x4F9Fuy6gHVydWjI+C1UTDmxsCNPJZmOZvP+9nK1pIakd0VMqfQ0FZb6wrnq9fKH9V4EWf7n8w0ulH7Z2qjr0nY7ysZRZM1UUPPiPRu/fj3rspXT6Psprrcnj43SHwPNW/4WmK/2b45mosYr8VvB3hfDxXHiZP+OeTTL/3v6PtE/6tcN7Mzu+2pjCiOylppYvoNmcfdwBpUaN1NjoF8/58W99dVMFjmjlR4v2rlSnmRX878b61I/m70wb2UpllwP57INkKn/U6/2OVr6ZvSaN75lROaZ2omz9t5mh/ePayky72drjPmYF/kGcNIaK/X1ts9mQrg/hz5akMh1YBwEBCE8RUnFQAshx+X8PO0sQhl85OgAAAABJRU5ErkJggg==" alt="Midori 2026 — Belleza viva, diseñada para permanecer" width="900" height="271">
+  <h1 class="sr-only">Midori · Cuidados de tus plantas</h1>
+  <p class="intro">Selecciona la planta que llevaste a casa y descubre cómo cuidarla, a nuestra manera: con calma y sin complicarte.</p>
+</header>
+
+<div class="controles">
+  <div class="buscador">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="busqueda" type="search" placeholder="Busca tu planta…" aria-label="Buscar planta">
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="Filtrar por categoría"></div>
+</div>
+
+<main>
+  <p class="contador" id="contador"></p>
+  <div class="grid" id="grid"></div>
+  <p class="vacio" id="vacio">No encontramos esa planta… escríbenos por DM y te ayudamos 🌿</p>
+</main>
+
+<footer>
+  <img class="logo-footer" src="data:image/png;base64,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" alt="Midori">
+  <p>Plantas y macetas · Ciudad de México</p>
+  <p>Pedidos por WhatsApp o DM · <a href="https://instagram.com/midori.plants.mx" target="_blank" rel="noopener">@midori.plants.mx</a></p>
+</footer>
+
+<!-- MODAL -->
+<div class="velo" id="velo" role="dialog" aria-modal="true" aria-labelledby="fNombre">
+  <div class="ficha" id="ficha">
+    <div class="ficha-top"><button class="cerrar" id="cerrar" aria-label="Cerrar ficha">✕</button></div>
+    <div class="ficha-hero">
+      <div id="fIcono"></div>
+      <p class="f-cat" id="fCat"></p>
+      <h2 class="f-nombre" id="fNombre"></h2>
+      <p class="f-cientifico" id="fCientifico"></p>
+      <p class="f-alias" id="fAlias"></p>
+    </div>
+    <div class="f-datos" id="fDatos"></div>
+    <div class="f-desc">
+      <h3>Tu planta te dice…</h3>
+      <p id="fDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ICONOS BOTÁNICOS (línea, estilo Midori)
+============================================================ */
+const ICONOS = {
+  espadas:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 40 32 24 32 10"/><path d="M24 56 C23 42 22 30 25 18 C27 28 26 44 26 56"/><path d="M40 56 C41 42 42 30 39 18 C37 28 38 44 38 56"/><path d="M17 56 C16 46 16 38 19 30"/><path d="M47 56 C48 46 48 38 45 30"/><path d="M14 56 H50"/></svg>`,
+  pinnada:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M26 56 C26 42 24 28 20 16"/><path d="M38 56 C38 42 40 28 44 16"/><path d="M20 16 l-5 -3 M21 22 l-6 -2 M22 28 l-6 0 M23 34 l-6 2 M24 40 l-5 3"/><path d="M20 16 l4 -4 M21 22 l5 -3 M22 28 l6 -2 M23 34 l6 -1 M24 40 l6 0"/><path d="M44 16 l5 -3 M43 22 l6 -2 M42 28 l6 0 M41 34 l6 2 M40 40 l5 3"/><path d="M18 56 H46"/></svg>`,
+  palma:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 44 32 36 32 28"/><path d="M32 28 C24 24 16 24 10 28 M32 28 C28 20 22 16 14 15 M32 28 C32 18 30 12 26 7 M32 28 C36 20 42 16 50 15 M32 28 C40 24 48 24 54 28"/><path d="M24 56 H40"/></svg>`,
+  hoja_ancha:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 46 32 40 32 34"/><path d="M32 34 C20 32 14 24 15 12 C27 12 34 20 32 34 Z"/><path d="M32 34 C44 34 51 27 51 16 C40 15 33 22 32 34 Z"/><path d="M24 56 H40"/></svg>`,
+  flor_spath:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M28 56 C28 44 27 34 24 26 C20 30 16 30 13 27 C15 38 20 48 28 56 Z" /><path d="M40 56 C40 46 42 38 46 32"/><path d="M46 32 C40 28 38 20 41 11 C49 14 52 23 46 32 Z"/><path d="M45 30 C45 24 45 19 44 15"/><path d="M22 56 H44"/></svg>`,
+  cinta:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 44 32 36 32 30"/><path d="M32 30 C26 26 18 26 10 32 M32 30 C30 20 24 14 16 12 M32 30 C33 19 37 12 44 9 M32 30 C38 25 46 25 54 30 M32 30 C28 38 20 42 12 42 M32 30 C36 38 44 42 52 42"/><path d="M24 56 H40"/></svg>`,
+  columnar:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M26 56 V16 C26 10 38 10 38 16 V56"/><path d="M32 14 V52"/><path d="M22 26 l-3 -2 M22 36 l-3 -2 M42 26 l3 -2 M42 36 l3 -2 M32 20 l3 -2 M32 30 l-3 -2 M32 40 l3 -2"/><path d="M20 56 H44"/></svg>`,
+  globo:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="32" cy="32" r="15"/><path d="M32 18 V46 M20 25 C28 30 36 34 44 39 M44 25 C36 30 28 34 20 39"/><path d="M28 14 l-2 -4 M36 14 l2 -4 M32 12 v-5"/><path d="M22 52 H42 M24 47 H40"/></svg>`,
+  roseta:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 44 C26 40 24 32 28 24 C32 30 33 37 32 44 Z"/><path d="M32 44 C38 40 40 32 36 24 C32 30 31 37 32 44 Z"/><path d="M32 44 C22 44 15 38 14 29 C22 30 29 35 32 44 Z"/><path d="M32 44 C42 44 49 38 50 29 C42 30 35 35 32 44 Z"/><path d="M32 44 C32 36 32 28 32 18"/><path d="M22 52 H42"/></svg>`,
+  cebra:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 52 C30 42 29 30 32 20 C35 30 34 42 32 52 Z"/><path d="M23 52 C20 44 19 34 23 26 C26 34 26 44 23 52 Z"/><path d="M41 52 C44 44 45 34 41 26 C38 34 38 44 41 52 Z"/><path d="M29 30 h6 M29 38 h6 M21 34 h4 M21 42 h4 M39 34 h4 M39 42 h4"/><path d="M18 52 H46"/></svg>`,
+  penacho:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 48 32 42 32 34 C32 30 30 27 28 25"/><ellipse cx="32" cy="42" rx="7" ry="10"/><path d="M32 30 C24 28 18 22 16 13 M32 30 C30 21 32 13 38 7 M32 30 C39 27 44 21 46 12 M32 30 C26 26 24 20 25 12 M32 30 C38 28 44 26 50 20"/><path d="M24 56 H40"/></svg>`,
+  flores:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="23" cy="17" r="4.5"/><circle cx="38" cy="12" r="4.5"/><circle cx="46" cy="24" r="4.5"/><path d="M23 22 C23 33 25 43 28 52 M38 17 C36 29 33 41 30 52 M46 29 C42 38 36 46 32 52"/><path d="M27 36 C21 34 17 30 15 24 M35 40 C41 38 45 34 47 30"/><path d="M22 52 H42"/></svg>`,
+  monstera:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 46 32 38 32 30"/><path d="M32 30 C20 30 12 22 12 12 C24 10 33 17 32 30 Z"/><path d="M24 25 h-7 M26 19 l-6 -3"/><path d="M32 30 C44 30 52 22 52 12 C40 10 31 17 32 30 Z"/><path d="M40 25 h7 M38 19 l6 -3"/><path d="M24 56 H40"/></svg>`,
+  corazon:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 54 C18 44 20 34 28 26 C36 18 44 15 50 17"/><path d="M28 26 C23 21 24 14 31 12 C33 17 32 23 28 26 Z"/><path d="M41 19 C38 13 41 7 48 7 C49 13 46 18 41 19 Z"/><path d="M22 41 C16 38 14 32 17 26 C22 28 24 34 22 41 Z"/><path d="M14 54 H30"/></svg>`,
+  arbolito:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 V32 M32 40 C26 38 22 34 21 29 M32 35 C38 33 42 29 43 25"/><circle cx="20" cy="25" r="2.2"/><circle cx="27" cy="18" r="2.2"/><circle cx="36" cy="15" r="2.2"/><circle cx="44" cy="20" r="2.2"/><circle cx="47" cy="29" r="2.2"/><circle cx="15" cy="32" r="2.2"/><circle cx="32" cy="23" r="2.2"/><path d="M22 56 H42"/></svg>`,
+  hojitas:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M32 56 C32 46 31 38 30 30 M30 34 C24 33 20 29 19 24 M31 40 C37 39 41 35 42 30 M30 28 C28 24 28 19 30 15"/><circle cx="17" cy="19" r="5"/><circle cx="44" cy="25" r="5"/><circle cx="31" cy="10" r="5"/><circle cx="24" cy="43" r="4"/><circle cx="40" cy="46" r="4"/><path d="M22 56 H42"/></svg>`
+};
+
+/* ============================================================
+   CATÁLOGO — edita, agrega o quita plantas aquí.
+   luz/riego/humedad/dificultad llevan nivel 1–3 para los puntos.
+============================================================ */
+const PLANTAS = [
+  {
+    nombre:"Anturio", cientifico:"Anthurium andraeanum",
+    alias:"flor de flamenco, anthurium",
+    categoria:["Tropical", "Interior"], icono:"flor_spath",
+    tam:"Mediano", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media a alta",3], dificultad:["Intermedia",2],
+    pet:"no",
+    desc:"Mis 'flores' rojas en realidad son hojas de gala que duran semanas enteras. Para que sigan llegando, dame luz indirecta brillante —sin sol directo, que me quema— y riégame cuando los primeros centímetros de tierra estén secos, más o menos cada semana. Amo la humedad: rocía mis hojas en época seca o acércame a otras plantas. Retira mis flores marchitas desde la base y pondré toda mi energía en las nuevas."
+  },
+  {
+    nombre:"Aphelandra", cientifico:"Aphelandra squarrosa",
+    alias:"planta cebra",
+    categoria:["Tropical", "Interior"], icono:"cebra",
+    tam:"Chico", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Alta",3], dificultad:["Avanzado",3],
+    pet:"si",
+    desc:"Mis venas blancas sobre verde profundo me ganaron el nombre de planta cebra, y como buena pieza de colección, pido atención: tierra siempre ligeramente húmeda —nunca seca del todo, nunca encharcada— y humedad alta a mi alrededor. Dame luz brillante filtrada y, si me cuidas bien, te regalo una espiga amarilla espectacular. Después de florecer, recórtala para que conserve mi energía."
+  },
+  {
+    nombre:"Begonia Elatior", cientifico:"Begonia × hiemalis",
+    alias:"begonia de flor",
+    categoria:["Interior"], icono:"flores",
+    tam:"Chico", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Intermedia",2],
+    pet:"no",
+    desc:"Florezco durante meses si me entiendes: luz brillante pero suave —el sol de mediodía me marchita— y riego directo a la tierra, nunca sobre mis hojas ni mis flores, porque la humedad sobre ellas me enferma. Deja secar la capa superior entre riegos y asegúrate de que mi maceta drene bien. Retira mis flores secas con frecuencia: es mi señal para seguir produciendo nuevas."
+  },
+  {
+    nombre:"Hule", cientifico:"Ficus elastica",
+    alias:"árbol del caucho, ficus decora",
+    categoria:["Interior", "Tropical"], icono:"hoja_ancha",
+    tam:"Grande", luz:["Indirecta brillante",2], riego:["Bajo a medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Mis hojas gruesas y brillantes son mi firma: límpialas con un paño húmedo cada dos semanas para que respiren y luzcan como espejo. Dame un lugar luminoso sin sol directo del mediodía y riégame cada 8 a 10 días, cuando la tierra haya secado unos centímetros. Crezco hacia arriba con decisión: si quieres que me ramifique, poda mi punta en primavera. Ojo: mi savia blanca es irritante, lávate las manos después de podarme."
+  },
+  {
+    nombre:"Mariana", cientifico:"Dieffenbachia 'Marianne'",
+    alias:"dieffenbachia, lotería",
+    categoria:["Tropical", "Interior"], icono:"hoja_ancha",
+    tam:"Mediano", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Intermedia",2],
+    pet:"no",
+    desc:"Mi centro verde lima enmarcado en verde oscuro ilumina cualquier rincón. Para mantener ese contraste necesito luz indirecta brillante; con poca luz me apago y me estiro. Riégame cuando la capa superior de mi tierra esté seca y gírame un cuarto de vuelta cada semana para crecer pareja. Mi savia es irritante: mantenme lejos de mordidas curiosas y lávate las manos si me podas."
+  },
+  {
+    nombre:"Peperomia verde", cientifico:"Peperomia obtusifolia",
+    alias:"hoja de cera, hule bebé",
+    categoria:["Interior"], icono:"hojitas",
+    tam:"Chico", luz:["Indirecta brillante",2], riego:["Bajo",1],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"si",
+    desc:"Mis hojas redondas y carnosas guardan agua como una suculenta, así que perdono los olvidos: riégame cada 10 a 12 días, cuando mi tierra esté seca casi por completo. Me encanta la luz indirecta brillante y los espacios pequeños: soy perfecta para tu escritorio o una repisa. Soy compacta, ordenada y de las pocas que puede convivir tranquila con tus mascotas."
+  },
+  {
+    nombre:"Philodendro Sellum", cientifico:"Thaumatophyllum bipinnatifidum",
+    alias:"philodendron selloum, güembé",
+    categoria:["Tropical", "Interior"], icono:"monstera",
+    tam:"Grande", luz:["Media a indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Mis hojas gigantes y recortadas traen la selva a tu casa, y con los años me convierto en protagonista del espacio: dame lugar para extenderme. Prefiero luz indirecta —tolero media— y riego semanal, dejando secar la superficie entre uno y otro. Limpia mis hojas grandes con un paño húmedo para que respiren. Entre más luz me des, más recortadas y dramáticas serán mis hojas nuevas."
+  },
+  {
+    nombre:"Singonio", cientifico:"Syngonium podophyllum",
+    alias:"punta de flecha",
+    categoria:["Tropical", "Interior"], icono:"corazon",
+    tam:"Chico", luz:["Luz media a indirecta",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Mis hojas nacen en forma de flecha y con la edad se dividen en dedos: cambio contigo. Soy de los más nobles: luz media a indirecta, riego cuando la superficie de mi tierra se sienta seca, y crezco feliz. De joven soy compacto; con el tiempo puedo trepar por un tutor o caer en cascada desde una repisa, tú decides mi estilo. Poda mis guías para mantenerme tupido."
+  },
+  {
+    nombre:"Alocasia", cientifico:"Alocasia sp.",
+    alias:"oreja de elefante",
+    categoria:["Tropical", "Interior"], icono:"hoja_ancha",
+    tam:"Mediano", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Alta",3], dificultad:["Avanzado",3],
+    pet:"no",
+    desc:"Soy escultural y lo sé: mis hojas en punta de flecha con venas marcadas parecen diseñadas a mano. A cambio pido constancia: luz indirecta brillante, humedad alta y tierra apenas húmeda, nunca empapada. No te asustes si en invierno pierdo hojas y parezco rendirme: a veces solo duermo, y de mi bulbo regreso en primavera. Sigue regándome poquito y ten paciencia."
+  },
+  {
+    nombre:"Árbol de la Abundancia", cientifico:"Portulacaria afra",
+    alias:"portulacaria, planta de la buena suerte",
+    categoria:["Suculenta", "Exterior"], icono:"arbolito",
+    tam:"Chico", luz:["Mucha iluminación",3], riego:["Bajo",1],
+    humedad:["Baja",1], dificultad:["Fácil",1],
+    pet:"si",
+    desc:"Dicen que atraigo prosperidad, y por lo menos en verde la cumplo: crezco constante y sin dramas. Soy una suculenta arbustiva, así que dame el lugar más soleado que tengas —tolero incluso sol directo— y riégame cada 2 o 3 semanas, cuando mi tierra esté totalmente seca. Puedes podarme y darme forma de pequeño bonsái. Mis hojitas caídas incluso pueden enraizar y volverse nuevas plantas para regalar."
+  },
+  {
+    nombre:"Calathea", cientifico:"Goeppertia sp.",
+    alias:"planta rezadora",
+    categoria:["Tropical", "Interior"], icono:"penacho",
+    tam:"Mediano", luz:["Luz media, indirecta",2], riego:["Medio",2],
+    humedad:["Alta",3], dificultad:["Avanzado",3],
+    pet:"si",
+    desc:"Soy la diva del grupo y no lo escondo. Quiero luz suave —nunca sol directo, que borra mis patrones—, humedad alta y, si puedes, agua filtrada o reposada: el cloro mancha mis puntas. Mantén mi tierra apenas húmeda, como esponja exprimida. De noche levanto mis hojas hacia el cielo; es mi manera de decirte que estoy bien. Un humidificador cerca o una charola con piedras y agua me hacen sentir en la selva."
+  },
+  {
+    nombre:"Ficus Lyrata Bambino", cientifico:"Ficus lyrata 'Bambino'",
+    alias:"higuera hoja de violín enana",
+    categoria:["Interior", "Tropical"], icono:"hoja_ancha",
+    tam:"Mediano", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Intermedia",2],
+    pet:"no",
+    desc:"Soy la versión compacta de la famosa higuera de hojas de violín: mismo porte elegante, menos espacio. Mi secreto es la estabilidad: elige un lugar con luz brillante indirecta y no me muevas de ahí, porque los cambios me hacen soltar hojas. Riégame cuando los primeros centímetros de tierra estén secos y limpia mis hojas para que brillen. Gírame poco a poco hacia la luz para crecer derecha."
+  },
+  {
+    nombre:"Palma Areca", cientifico:"Dypsis lutescens",
+    alias:"palma amarilla, palma bambú",
+    categoria:["Tropical", "Interior"], icono:"palma",
+    tam:"Grande", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"si",
+    desc:"Traigo aire de vacaciones a tu casa y humedezco el ambiente mientras respiro. Dame luz indirecta brillante —el sol directo dora mis frondas— y mantén mi tierra ligeramente húmeda, regando cuando la superficie seque. Si mis puntas se secan, el aire está muy seco o el agua trae mucho cloro: déjala reposar una noche. Soy de las palmas más amigables: no soy tóxica para tus mascotas."
+  },
+  {
+    nombre:"Philodendro (variedades)", cientifico:"Philodendron sp.",
+    alias:"filodendro",
+    categoria:["Tropical", "Interior"], icono:"corazon",
+    tam:"Mediano", luz:["Luz media a indirecta",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Somos una familia enorme —de hoja corazón, trepadores, compactos— pero compartimos el mismo carácter noble. Danos luz media a indirecta brillante y riega cuando los primeros 3 centímetros de tierra estén secos. Los trepadores agradecemos un tutor; los colgantes, una poda ocasional para mantenernos tupidos. Si una hoja amarillea de vez en cuando, es renovación natural: retírala y sigue."
+  },
+  {
+    nombre:"Sapito", cientifico:"Maranta leuconeura",
+    alias:"maranta, diez mandamientos",
+    categoria:["Tropical", "Interior"], icono:"hojitas",
+    tam:"Chico", luz:["Luz media, indirecta",2], riego:["Medio",2],
+    humedad:["Alta",3], dificultad:["Intermedia",2],
+    pet:"si",
+    desc:"Cada atardecer pliego mis hojas hacia arriba como manos que rezan, y cada mañana las abro de nuevo: soy una planta con ritual. Mis manchas oscuras se conservan con luz media indirecta; el sol directo las desvanece. Mantén mi tierra ligeramente húmeda con agua reposada o filtrada, y dame buena humedad ambiental. Soy de porte bajo y extendido: me encanta vivir en repisas. Y sí, soy amigable con tus mascotas."
+  },
+  {
+    nombre:"Suculentas", cientifico:"Echeveria, Sedum y más",
+    alias:"rosetas, plantas crasas",
+    categoria:["Suculenta", "Exterior"], icono:"roseta",
+    tam:"Chico", luz:["Mucha iluminación",3], riego:["Bajo",1],
+    humedad:["Baja",1], dificultad:["Fácil",1],
+    pet:"si",
+    desc:"Guardamos agua en nuestras hojas, herencia de climas áridos, así que nuestra regla de oro es: mejor de menos que de más. Riéganos a fondo solo cuando la tierra esté completamente seca —cada 15 días aproximadamente— y siempre directo a la tierra, no sobre las hojas. Necesitamos mucha luz para mantener nuestras formas compactas y colores intensos: si nos estiramos, nos falta sol. Maceta con drenaje, siempre."
+  },
+  {
+    nombre:"Teléfono Panda Blanco", cientifico:"Epipremnum aureum 'N'Joy'",
+    alias:"potus variegado blanco",
+    categoria:["Interior"], icono:"corazon",
+    tam:"Chico", luz:["Indirecta brillante",2], riego:["Bajo a medio",2],
+    humedad:["Baja",1], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Soy el teléfono de gala: mis hojas mezclan verde con blanco puro. Ese blanco no produce energía, así que necesito más luz que mi primo clásico —indirecta brillante— para mantener mi variegado; con poca luz me vuelvo cada vez más verde. Riégame cuando mi tierra haya secado casi por completo y poda las guías que salgan totalmente verdes para conservar mi carácter. Me veo increíble colgando."
+  },
+  {
+    nombre:"Kalanchoe", cientifico:"Kalanchoe blossfeldiana",
+    alias:"calanchoe",
+    categoria:["Suculenta", "Interior"], icono:"flores",
+    tam:"Chico", luz:["Mucha iluminación",3], riego:["Bajo",1],
+    humedad:["Baja",1], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Soy una suculenta que florece durante meses en racimos intensos. Dame el sol suave de la mañana o mucha luz brillante, y riégame poco: cada 10 a 15 días, solo cuando mi tierra esté seca —mis hojas gruesas guardan reserva—. Retira mis flores marchitas y volveré a llenarme de color. Importante: soy tóxica para perros y gatos, así que colócame en alto, fuera de su alcance."
+  },
+  {
+    nombre:"Cactus", cientifico:"Familia Cactaceae",
+    alias:"cactáceas",
+    categoria:["Cactus", "Exterior"], icono:"columnar",
+    tam:"Chico", luz:["Mucha iluminación",3], riego:["Bajo",1],
+    humedad:["Baja",1], dificultad:["Fácil",1],
+    pet:"si",
+    desc:"Nacimos para el sol: danos la ventana más brillante de tu casa o un lugar en tu terraza. Riéganos solo cuando la tierra lleve días completamente seca —cada 3 o 4 semanas en calor— y en invierno casi nada: ese descanso seco es justo lo que nos anima a florecer en primavera. Maceta con buen drenaje, siempre. Crecemos despacio y en silencio, marcando el paso del tiempo contigo."
+  },
+  {
+    nombre:"Calathea Pluma de Indio", cientifico:"Goeppertia sp.",
+    alias:"calathea pluma",
+    categoria:["Tropical", "Interior"], icono:"penacho",
+    tam:"Mediano", luz:["Luz media, indirecta",2], riego:["Medio",2],
+    humedad:["Alta",3], dificultad:["Avanzado",3],
+    pet:"si",
+    desc:"Mis hojas alargadas parecen plumas pintadas a mano, y como toda obra delicada, pido un trato especial: luz suave y filtrada —el sol directo borra mi patrón—, humedad alta y agua reposada o filtrada, porque el cloro quema mis puntas. Mantén mi tierra apenas húmeda, constante. Aléjame de corrientes de aire y calefacción. A cambio, cada hoja nueva que despliegue será un pequeño espectáculo."
+  },
+  {
+    nombre:"Dieffenbachia Reflector", cientifico:"Dieffenbachia 'Reflector'",
+    alias:"dieffenbachia camuflaje",
+    categoria:["Tropical", "Interior"], icono:"hoja_ancha",
+    tam:"Mediano", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Intermedia",2],
+    pet:"no",
+    desc:"Mi patrón moteado parece camuflaje militar en versión selva, y es mi mayor orgullo: para mantenerlo vivo necesito luz indirecta brillante. Riégame cuando la capa superior de mi tierra esté seca y reduce en invierno. Gírame cada semana para crecer pareja y limpia mis hojas para que el patrón luzca. Mi savia es irritante: lávate las manos al podarme y mantenme lejos de mascotas y niños curiosos."
+  },
+  {
+    nombre:"Philodendro Birkin", cientifico:"Philodendron 'Birkin'",
+    alias:"filodendro rayado",
+    categoria:["Tropical", "Interior"], icono:"cebra",
+    tam:"Chico", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Cada una de mis hojas llega con rayitas blancas pintadas a pincel fino, y no hay dos iguales. Para que el rayado siga apareciendo, dame luz indirecta brillante —con poca luz mis hojas nuevas salen más verdes—. Riégame cuando la superficie de mi tierra se sienta seca, más o menos cada semana. Soy de crecimiento compacto y ordenado: no necesito tutor ni mucho espacio, solo un rincón luminoso."
+  },
+  {
+    nombre:"Piñanona", cientifico:"Monstera deliciosa",
+    alias:"costilla de Adán, monstera",
+    categoria:["Tropical", "Interior"], icono:"monstera",
+    tam:"Grande", luz:["Indirecta brillante",2], riego:["Medio",2],
+    humedad:["Media",2], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Mis hojas nacen enteras y con la madurez se abren en ventanas: cada hoja nueva es una sorpresa. Dame luz indirecta brillante —entre más luz, más aberturas— y riégame cada semana, cuando los primeros centímetros de tierra estén secos. Mis raíces aéreas no son un error: guíalas hacia la maceta o dame un tutor de musgo para crecer hacia arriba. Limpia mis hojas grandes con paño húmedo; también respiro por ellas."
+  },
+  {
+    nombre:"Teléfono", cientifico:"Epipremnum aureum",
+    alias:"potus, hiedra dorada",
+    categoria:["Interior", "Tropical"], icono:"corazon",
+    tam:"Mediano", luz:["Luz baja a indirecta",1], riego:["Bajo a medio",2],
+    humedad:["Baja",1], dificultad:["Fácil",1],
+    pet:"no",
+    desc:"Soy el clásico incansable de los hogares mexicanos, y me llaman teléfono por mis guías largas que van de cuarto en cuarto. Tolero rincones con poca luz —aunque con luz indirecta crezco más rápido y dorado— y perdono olvidos: riégame cuando mi tierra haya secado. Poda mis guías para hacerme más tupido, y las puntas que cortes enraízan en un vaso de agua: multiplícame y regálame."
+  }
+];
+
+/* ============================================================
+   LÓGICA
+============================================================ */
+const CATEGORIAS = ["Todas","Tropical","Suculenta","Cactus","Interior","Exterior"];
+let catActiva = "Todas";
+let textoBusqueda = "";
+
+const grid = document.getElementById("grid");
+const chips = document.getElementById("chips");
+const contador = document.getElementById("contador");
+const vacio = document.getElementById("vacio");
+const velo = document.getElementById("velo");
+
+function normalizar(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+
+function render(){
+  const q = normalizar(textoBusqueda);
+  const lista = PLANTAS.filter(p=>{
+    const enCat = catActiva==="Todas" || p.categoria.includes(catActiva);
+    const enTexto = !q || normalizar(p.nombre+" "+p.cientifico+" "+p.alias).includes(q);
+    return enCat && enTexto;
+  });
+  grid.innerHTML = lista.map((p)=>{
+    const i = PLANTAS.indexOf(p);
+    return `<div class="tarjeta" role="button" tabindex="0" data-i="${i}" aria-label="Ver cuidados de ${p.nombre}">
+      ${ICONOS[p.icono]}
+      <div>
+        <div class="t-nombre">${p.nombre}</div>
+        <div class="t-cientifico">${p.cientifico}</div>
+      </div>
+      <span class="t-cat">${p.categoria[0]}</span>
+    </div>`;
+  }).join("");
+  contador.textContent = lista.length===1 ? "1 planta" : lista.length+" plantas";
+  vacio.style.display = lista.length ? "none" : "block";
+}
+
+chips.innerHTML = CATEGORIAS.map(c=>
+  `<button class="chip ${c===catActiva?"activo":""}" data-cat="${c}">${c}</button>`).join("");
+
+chips.addEventListener("click",e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  catActiva = b.dataset.cat;
+  chips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("activo",x.dataset.cat===catActiva));
+  render();
+});
+
+document.getElementById("busqueda").addEventListener("input",e=>{
+  textoBusqueda = e.target.value; render();
+});
+
+/* --------- Modal --------- */
+function puntos(n){
+  return `<span class="nivel" aria-hidden="true">${[1,2,3].map(i=>`<span class="${i<=n?"on":""}"></span>`).join("")}</span>`;
+}
+
+function abrirFicha(p){
+  document.getElementById("fIcono").innerHTML = ICONOS[p.icono];
+  document.getElementById("fCat").textContent = p.categoria.join(" · ");
+  document.getElementById("fNombre").textContent = p.nombre;
+  document.getElementById("fCientifico").textContent = p.cientifico;
+  document.getElementById("fAlias").innerHTML = `<b>También conocida como:</b> ${p.alias}`;
+  const petTxt = p.pet==="si"
+    ? `<span class="pet-si">Sí, pero mejor evitar mordidas 🐾</span>`
+    : `<span class="pet-no">No · mantener fuera de su alcance</span>`;
+  document.getElementById("fDatos").innerHTML = `
+    <div class="dato"><div class="d-label">Tamaño</div><div class="d-valor">${p.tam}</div></div>
+    <div class="dato"><div class="d-label">Dificultad</div><div class="d-valor">${p.dificultad[0]}${puntos(p.dificultad[1])}</div></div>
+    <div class="dato"><div class="d-label">Luz</div><div class="d-valor">${p.luz[0]}${puntos(p.luz[1])}</div></div>
+    <div class="dato"><div class="d-label">Riego</div><div class="d-valor">${p.riego[0]}${puntos(p.riego[1])}</div></div>
+    <div class="dato"><div class="d-label">Humedad</div><div class="d-valor">${p.humedad[0]}${puntos(p.humedad[1])}</div></div>
+    <div class="dato"><div class="d-label">Pet friendly</div><div class="d-valor">${petTxt}</div></div>`;
+  document.getElementById("fDesc").textContent = p.desc;
+  velo.classList.add("abierto");
+  document.body.style.overflow = "hidden";
+  document.getElementById("cerrar").focus();
+}
+function cerrarFicha(){
+  velo.classList.remove("abierto");
+  document.body.style.overflow = "";
+}
+
+grid.addEventListener("click",e=>{
+  const t = e.target.closest(".tarjeta"); if(!t) return;
+  abrirFicha(PLANTAS[+t.dataset.i]);
+});
+grid.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  const t = e.target.closest(".tarjeta"); if(!t) return;
+  e.preventDefault(); abrirFicha(PLANTAS[+t.dataset.i]);
+});
+document.getElementById("cerrar").addEventListener("click",cerrarFicha);
+velo.addEventListener("click",e=>{ if(e.target===velo) cerrarFicha(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") cerrarFicha(); });
+
+render();
+</script>
+</body>
+</html>
